@@ -1,3 +1,6 @@
+import java.util.*
+import kotlin.math.pow
+
 fun problem1000() {
     val (a, b) = readln().split(" ").map { it.toInt() }
     println(a + b)
@@ -6,6 +9,18 @@ fun problem1000() {
 fun problem1008() {
     val (a, b) = readln().split(" ").map { it.toInt() }
     println("%.10f".format(a.toDouble() / b))
+}
+
+fun problem1157() {
+    val map = mutableMapOf<Char, Int>()
+    readln().map { it.uppercaseChar() }.forEach { key ->
+        map[key] = map.getOrDefault(key, 0) + 1
+    }
+
+    val maxCnt = map.values.max();
+    val maxChars = map.filterValues { it == maxCnt }.keys
+
+    println(if (maxChars.size == 1) maxChars.first() else "?")
 }
 
 fun problem1330() {
@@ -18,6 +33,42 @@ fun problem1152() {
     println(words.size)
 }
 
+fun problem1193() {
+    val x = readln().toInt()
+
+    var k = 1
+    var sum = 0
+    while (sum + k < x) {
+        sum += k
+        k++
+    }
+
+    val pos = x - sum - 1
+
+    val (num, den) = if (k % 2 == 0) {
+        (1 + pos) to (k - pos)
+    } else {
+        (k - pos) to (1 + pos)
+    }
+
+    print("$num/$den")
+}
+
+fun problem1316() {
+    var cnt = 0
+    repeat(readln().toInt()) {
+        val str = readln()
+
+        val isGroup = str.indices.all { i ->
+            i == 0 || str[i] == str[i - 1] || str.substring(0, i).none { it == str[i] }
+        }
+
+        if (isGroup) cnt++
+    }
+
+    println(cnt)
+}
+
 fun problem1546() {
     readln()
     val nums = readln().split(" ").map { it.toDouble() }
@@ -26,6 +77,123 @@ fun problem1546() {
     println(avg)
 }
 
+/*
+    3 1
+    2 6
+   3~13 1~11
+   2~12 6~16
+
+*/
+
+fun problem2292() {
+    val input = readln().toInt()
+    var layer = 1
+    var max = 1
+
+    while (input > max) {
+        max += 6 * layer
+        layer++
+    }
+
+    println(layer)
+}
+
+
+fun problem2563() {
+    val paper = Array(100) { BooleanArray(100) }
+
+    repeat(readln().toInt()) {
+        val (x, y) = readln().split(" ").map { it.toInt() }
+
+        for (i in x until x + 10) {
+            for (j in y until y + 10) {
+                paper[i][j] = true
+            }
+        }
+    }
+
+    val result = paper.sumOf { row ->
+        row.count { it }
+    }
+
+    println(result)
+}
+
+
+fun problem2566() {
+    data class MaxInfo(val value: Int, val row: Int, val col: Int)
+
+    val matrix = Array(9) { IntArray(9) }
+
+    repeat(9) { idx ->
+        readln().split(" ").mapIndexed { idx2, s -> matrix[idx][idx2] = s.toInt() }
+    }
+
+    matrix.flatMapIndexed { i, row ->
+        row.mapIndexed { j, v -> MaxInfo(v, i, j) }
+    }.maxBy {
+        it.value
+    }.let {
+        println(it.value)
+        println("${it.row + 1} ${it.col + 1}")
+    }
+}
+
+fun problem2738() {
+    val st = StringTokenizer(readln())
+    val n = st.nextToken().toInt()
+    val m = st.nextToken().toInt()
+
+    val A = Array(n) { IntArray(m) }
+    val B = Array(n) { IntArray(m) }
+
+    // 행렬 A 입력
+    for (i in 0 until n) {
+        val row = StringTokenizer(readln())
+        for (j in 0 until m) {
+            A[i][j] = row.nextToken().toInt()
+        }
+    }
+
+    // 행렬 B 입력
+    for (i in 0 until n) {
+        val row = StringTokenizer(readln())
+        for (j in 0 until m) {
+            B[i][j] = row.nextToken().toInt()
+        }
+    }
+
+    // 행렬 덧셈 출력
+    val sb = StringBuilder()
+    for (i in 0 until n) {
+        for (j in 0 until m) {
+            sb.append(A[i][j] + B[i][j]).append(' ')
+        }
+        sb.append('\n')
+    }
+
+    print(sb.toString())
+}
+
+fun problem2745() {
+    fun toDecimal(string: String, int: Int): Int {
+        var result = 0
+
+        string.reversed().forEachIndexed { idx, char ->
+            val target = if (char.isUpperCase()) {
+                char - 'A' + 10
+            } else char - '0'
+
+            result += (int.toDouble().pow(idx) * target).toInt()
+        }
+
+        return result
+    }
+
+    readln().split(" ").run {
+        println(toDecimal(this[0], this[1].toInt()))
+    }
+}
 
 fun problem2438() {
     val sb = StringBuilder()
@@ -42,6 +210,18 @@ fun problem2439() {
     val i = readln().toInt()
     repeat(i) {
         println(" ".repeat(i - it - 1) + "*".repeat(it + 1));
+    }
+}
+
+fun problem2444() {
+    val input = readln().toInt();
+
+    for (i in 1..input) {
+        println(" ".repeat(input - i) + "*".repeat(i * 2 - 1))
+    }
+
+    for (i in input - 1 downTo 1) {
+        println(" ".repeat(input - i) + "*".repeat(i * 2 - 1))
     }
 }
 
@@ -129,6 +309,29 @@ fun problem2753() {
     }
 }
 
+fun problem2720() {
+    val coins = intArrayOf(25, 10, 5, 1)
+
+    repeat(readln().toInt()) {
+        var c = readln().toInt()
+        val result = IntArray(4)
+
+        for (i in 0..3) {
+            result[i] = c / coins[i]
+            c %= coins[i]
+        }
+
+        println(result.joinToString(" "))
+    }
+}
+
+
+fun problem2869() {
+    val (a, b, v) = readln().split(" ").map { it.toInt() }
+    var day = (v - a + (a - b) - 1) / (a - b) +1
+    println(day)
+}
+
 //알람을 45분 앞서는 시간으로 바꾸는 것
 fun problem2884() {
     var (h, m) = readln().split(" ").map { it.toInt() }
@@ -143,9 +346,29 @@ fun problem2884() {
     println("$h $m")
 }
 
+fun problem2903() {
+    fun getSide(i: Int): Int {
+        return if (i == 0) 2 else getSide(i - 1) * 2 - 1
+    }
+
+    val side = getSide(readln().toInt())
+    println(side * side)
+}
+
 fun problem2908() {
     val (a, b) = readln().split(" ").map { it.reversed().toInt() }
     println(if (a > b) a else b)
+}
+
+fun problem2941() {
+    val list = listOf("c=", "c-", "dz=", "d-", "lj", "nj", "s=", "z=")
+    var input = readln()
+
+    for (s in list) {
+        input = input.replace(s, "*")
+    }
+
+    println(input.length)
 }
 
 fun problem3003() {

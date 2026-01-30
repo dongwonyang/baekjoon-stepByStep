@@ -1,5 +1,6 @@
 import java.io.BufferedReader
 import java.io.InputStreamReader
+import kotlin.math.pow
 
 fun problem10171() {
     println(
@@ -16,6 +17,36 @@ fun problme10172() {
             "( 0 )\"\"\"\\\n" +
             "|\"^\"`    |\n" +
             "||_/=\\\\__|")
+}
+
+@OptIn(ExperimentalStdlibApi::class)
+fun problem10798() {
+    val input = Array(5) {
+        readln().let {
+            it to it.length
+        }
+    }
+    val resultString = StringBuilder()
+
+    repeat(input.maxOf { it.second }) { index ->
+        repeat(5) { num ->
+            val target = input[num]
+            if (index < target.second) {
+                resultString.append(target.first[index])
+            }
+        }
+    }
+
+    println(resultString)
+
+    //숏코딩
+//    List(5) { readln() }.also { l ->
+//        (0..<l.map { it.length }.max()).forEach {
+//            for (i in 0..4) {
+//                print(l[i].getOrNull(it) ?: "")
+//            }
+//        }
+//    }
 }
 
 fun problem10430() {
@@ -155,6 +186,35 @@ fun problem10952() {
         val nums = readln().split(" ").map { it.toInt() }
         if (nums.all { it == 0 }) break
         println(nums.sum())
+    }
+}
+
+fun problem10988() {
+    val str = readln()
+
+    println(if (str == str.reversed()) 1 else 0)
+}
+
+fun problem11005() {
+    readln().split(" ").let {
+        val sb = StringBuilder()
+        val unit = it[1].toInt()
+
+        var decimal = it[0].toInt()
+        while(decimal > 0){
+            val temp = decimal % unit
+
+            val ch = if (temp < 10) {
+                '0' + temp
+            } else {
+                'A' + (temp - 10)
+            }
+
+            sb.append(ch)
+            decimal /= unit
+        }
+
+        println(sb.reversed())
     }
 }
 

@@ -204,6 +204,16 @@ public class Problem10000 {
         }
     }
 
+    void problem10988() {
+        Scanner sc = new Scanner(System.in);
+        String str = sc.nextLine();
+
+        String reversed = new StringBuilder(str).reverse().toString();
+
+        System.out.println(str.equals(reversed) ? 1:0);
+    }
+
+
     void problem11021() throws IOException {
         BufferedReader br = new BufferedReader(new InputStreamReader(System.in));
         StringBuilder sb = new StringBuilder();

@@ -35,6 +35,68 @@ public class Problem0 {
         }
     }
 
+    void problem1157(){
+        Scanner sc = new Scanner(System.in);
+
+        String str = sc.nextLine().toUpperCase();
+        Map<Character, Integer> map = new HashMap<>();
+
+        for (int i = 0; i < str.length(); i++) {
+            char ch = str.charAt(i);
+            if (Character.isLetter(ch)) {
+                map.put(ch, map.getOrDefault(ch, 0) + 1);
+            }
+        }
+
+        int max = 0;
+        char result = '?';
+        for (Map.Entry<Character, Integer> entry : map.entrySet()) {
+            int count = entry.getValue();
+            if (count > max) {
+                max = count;
+                result = entry.getKey();
+            } else if (count == max) {
+                result = '?';
+            }
+        }
+
+        System.out.println(result);
+        sc.close();
+    }
+    void problem1316() {
+        Scanner sc = new Scanner(System.in);
+        int n = sc.nextInt();
+        sc.nextLine();
+
+        int cnt = 0;
+
+        for (int i = 0; i < n; i++) {
+            String str = sc.nextLine();
+            boolean[] visited = new boolean[26];
+            boolean isGroup = true;
+
+            char prev = str.charAt(0);
+            visited[prev - 'a'] = true;
+
+            for (int j = 1; j < str.length(); j++) {
+                char c = str.charAt(j);
+
+                if (c != prev) {
+                    if (visited[c - 'a']) {
+                        isGroup = false;
+                        break;
+                    }
+                    visited[c - 'a'] = true;
+                }
+                prev = c;
+            }
+
+            if (isGroup) cnt++;
+        }
+
+        System.out.println(cnt);
+    }
+
     void problem1330() {
         Scanner scanner = new Scanner(System.in);
 
@@ -90,9 +152,17 @@ public class Problem0 {
         System.out.println(sb);
     }
 
-    void problem2444(){
+    void problem2444() {
         Scanner sc = new Scanner(System.in);
+        int input = sc.nextInt();
 
+        for (int i = 1; i <= input; i++) {
+            System.out.println(" ".repeat(input - i) + "*".repeat(i * 2 - 1));
+        }
+
+        for (int i = input - 1; i >= 1; i--) {
+            System.out.println(" ".repeat(input - i) + "*".repeat(i * 2 - 1));
+        }
     }
 
     void problem2480() {
@@ -232,6 +302,19 @@ public class Problem0 {
         int b = Integer.parseInt(new StringBuilder(nums[1]).reverse().toString());
 
         System.out.println(Math.max(a, b));
+    }
+
+    void problem2941(){
+        Scanner sc = new Scanner(System.in);
+        String[] list = {"c=", "c-", "dz=", "d-", "lj", "nj", "s=", "z="};
+
+        String input= sc.nextLine();
+
+        for (String s : list) {
+            input = input.replace(s, "*");
+        }
+
+        System.out.println(input.length());
     }
 
     void problem3003() {
