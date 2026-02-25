@@ -85,6 +85,18 @@ fun problem1546() {
 
 */
 
+fun problem1978() {
+    fun isPrime(n: Int): Boolean {
+        if (n < 2) return false
+        for (i in 2..kotlin.math.sqrt(n.toDouble()).toInt()) {
+            if (n % i == 0) return false
+        }
+        return true
+    }
+    readln()
+    println(readln().split(" ").count { isPrime(it.toInt()) })
+}
+
 fun problem2292() {
     val input = readln().toInt()
     var layer = 1
@@ -136,6 +148,23 @@ fun problem2566() {
     }.let {
         println(it.value)
         println("${it.row + 1} ${it.col + 1}")
+    }
+}
+
+fun problem2581() {
+    val m = readln().toInt()
+    val n = readln().toInt()
+
+    val primeList = (m..n).filter { n ->
+        n >= 2 && (2..kotlin.math.sqrt(n.toDouble()).toInt())
+                .none { n % it == 0 }
+    }
+
+    if (primeList.isEmpty()) {
+        println(-1)
+    } else {
+        println(primeList.sum())
+        println(primeList.min())
     }
 }
 
@@ -238,6 +267,33 @@ fun problem2480() {
     println(reward)
 }
 
+fun problem2501() {
+    fun getDivisors(n: Int): List<Int> {
+        val divisors = mutableListOf<Int>()
+
+        var i = 1
+        while (i * i <= n) {
+            if (n % i == 0) {
+                divisors.add(i)
+
+                if (i != n / i) {
+                    divisors.add(n / i)
+                }
+            }
+            i++
+        }
+
+        return divisors.sorted()
+    }
+
+
+    val (n, k) = readln().split(" ").map { it.toInt() }
+    val dividerList = getDivisors(n)
+
+    if (dividerList.size >= k) println(dividerList[k - 1])
+    else println(0)
+}
+
 //시작하는 시각과 오븐구이를 하는 데 필요한 시간이 분단위로 주어졌을 때, 끝나는 시각
 fun problem2525() {
     val (h, m) = readln().split(" ").map { it.toInt() }
@@ -328,7 +384,7 @@ fun problem2720() {
 
 fun problem2869() {
     val (a, b, v) = readln().split(" ").map { it.toInt() }
-    var day = (v - a + (a - b) - 1) / (a - b) +1
+    var day = (v - a + (a - b) - 1) / (a - b) + 1
     println(day)
 }
 
@@ -387,6 +443,27 @@ fun problem3052() {
     }
     println(set.size)
 }
+
+enum class Problem5086Result(val string: String) {
+    FACTOR("factor"),
+    MULTIPLE("multiple"),
+    NEITHER("neither")
+}
+
+fun problem5086() {
+    while (true) {
+        val (a, b) = readln().split(" ").map { it.toInt() }
+
+        if (a == 0 && b == 0) break
+
+        when {
+            b % a == 0 -> println(Problem5086Result.FACTOR.string)
+            a % b == 0 -> println(Problem5086Result.MULTIPLE.string)
+            else -> println(Problem5086Result.NEITHER.string)
+        }
+    }
+}
+
 
 fun problem5597() {
     val set = mutableSetOf<Int>()
@@ -450,3 +527,30 @@ fun problem9498() {
     )
 }
 
+fun problem9506() {
+    fun getDivisors(n: Int): List<Int> {
+        val divisors = mutableSetOf<Int>()
+        var i = 1
+        while (i * i <= n) {
+            if (n % i == 0) {
+                divisors.add(i)
+                divisors.add(n / i)
+            }
+            i++
+        }
+        return divisors.sorted()
+    }
+
+    while (true) {
+        val input = readln().toInt()
+        if (input == -1) break
+
+        val divisors = getDivisors(input).filter { it != input }
+
+        if (input == divisors.sum()) {
+            println("$input = ${divisors.joinToString(" + ")}")
+        } else {
+            println("$input is NOT perfect.")
+        }
+    }
+}

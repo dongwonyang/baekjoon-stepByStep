@@ -253,6 +253,22 @@ fun problem11718() {
     }
 }
 
+fun problem11653() {
+    var n = readln().toInt()
+
+    for (i in 2..kotlin.math.sqrt(n.toDouble()).toInt()) {
+        while (n % i == 0) {
+            println(i)
+            n /= i
+        }
+    }
+
+    if (n > 1) {
+        println(n)
+    }
+}
+
+
 fun problem11720() {
     readln()
     println(readln().sumOf { it.digitToInt() })
